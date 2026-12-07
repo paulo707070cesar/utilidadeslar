@@ -1,0 +1,12 @@
+# CasaFácil Reviews — robots.txt otimizado para Google Search e Google Imagens
+User-agent: *
+Allow: /
+Allow: /assets/images/
+
+# Impedir indexação do painel administrativo e arquivos de configuração
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+
+# Sitemap XML dinâmico
+Sitemap: https://casafacilreviews.com.br/sitemap.xml

@@ -1,0 +1,6 @@
+{
+  "name": "CasaFácil Reviews — Portal Editorial de Reviews e Comparativos",
+  "description": "Portal editorial independente de reviews, testes técnicos e tabelas comparativas de utilidades do lar, eletroportáteis e organização doméstica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-snippet: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 10px 18px -3px rgba(30, 58, 95, 0.08);
+
+  --primary: #1E3A5F;
+  --primary-light: #EFF6FF;
+  --secondary: #0D9488;
+  --secondary-light: #CCFBF1;
+  --secondary-text: #0F766E;
+  --cta: #F97316;
+  --cta-hover: #EA580C;
+
+  --text-main: #1E293B;
+  --text-secondary: #64748B;
+
+  --pros-bg: #DCFCE7;
+  --pros-text: #166534;
+  --cons-bg: #FEE2E2;
+  --cons-text: #991B1B;
+
+  --ml-bg: #FEF9C3;
+  --ml-bg-hover: #FEF08A;
+  --ml-text: #1E3A5F;
+  --ml-border: #FDE047;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  button, .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
