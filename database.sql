@@ -1,13 +1,5 @@
--- ============================================================================
--- CasaFácil Reviews — Script SQL Completo (MySQL 8.0+ / MariaDB 10.6+)
--- Compatível com hospedagem Apache/LiteSpeed na Hostinger (utf8mb4_unicode_ci)
--- ============================================================================
-
-CREATE DATABASE IF NOT EXISTS `casafacil_reviews`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `casafacil_reviews`;
+-- CasaFácil Reviews — importação para banco já criado no hPanel/phpMyAdmin.
+-- Selecione o banco de destino antes de importar este arquivo.
 
 -- ----------------------------------------------------------------------------
 -- 1. Tabela: autores (Fortalece E-E-A-T com especialistas reais)
