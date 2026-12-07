@@ -8,7 +8,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
 
 $pdo = getPDO();
-ensureDefaultAdminExists($pdo);
 
 if (!empty($_SESSION['admin_id'])) {
     header('Location: index.php');
@@ -67,11 +66,11 @@ $csrfToken = generateCsrfToken();
       <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
       <div>
         <label for="email" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:0.35rem;">E-mail</label>
-        <input id="email" name="email" type="email" required value="admin@casafacilreviews.com.br" style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border-subtle);border-radius:8px;">
+        <input id="email" name="email" type="email" required value="" autocomplete="username" style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border-subtle);border-radius:8px;">
       </div>
       <div>
         <label for="senha" style="display:block;font-size:0.85rem;font-weight:700;margin-bottom:0.35rem;">Senha</label>
-        <input id="senha" name="senha" type="password" required style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border-subtle);border-radius:8px;">
+        <input id="senha" name="senha" type="password" required autocomplete="current-password" style="width:100%;padding:0.65rem 0.85rem;border:1px solid var(--border-subtle);border-radius:8px;">
       </div>
       <button type="submit" class="btn-cta btn-cta--amazon" style="border:none;">Entrar no Painel</button>
     </form>

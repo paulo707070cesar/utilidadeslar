@@ -1,0 +1,10 @@
+<?php
+// Copie para database.local.php e preencha no servidor.
+// NÃO versione database.local.php e nunca compartilhe suas credenciais.
+return [
+    'APP_URL' => 'https://seu-dominio.com.br',
+    'DB_HOST' => 'localhost',
+    'DB_NAME' => 'nome_do_banco',
+    'DB_USER' => 'usuario_do_banco',
+    'DB_PASS' => 'senha_forte_do_banco',
+];

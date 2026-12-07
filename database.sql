@@ -1,13 +1,5 @@
--- ============================================================================
--- CasaFácil Reviews — Script SQL Completo (MySQL 8.0+ / MariaDB 10.6+)
--- Compatível com hospedagem Apache/LiteSpeed na Hostinger (utf8mb4_unicode_ci)
--- ============================================================================
-
-CREATE DATABASE IF NOT EXISTS `casafacil_reviews`
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE `casafacil_reviews`;
+-- CasaFácil Reviews — importação para banco já criado no hPanel/phpMyAdmin.
+-- Selecione o banco de destino antes de importar este arquivo.
 
 -- ----------------------------------------------------------------------------
 -- 1. Tabela: autores (Fortalece E-E-A-T com especialistas reais)
@@ -118,8 +110,8 @@ CREATE TABLE IF NOT EXISTS `usuarios_admin` (
 -- ============================================================================
 
 INSERT INTO `autores` (`id`, `nome_completo`, `slug`, `cargo`, `bio_curta`, `foto_url`, `linkedin_url`) VALUES
-(1, 'Marina Vasconcelos', 'marina-vasconcelos', 'Editora-Chefe de Eletroportáteis e Testes de Consumo', 'Engenheira de Alimentos e jornalista técnica com 9 anos de experiência testando eletrodomésticos em laboratório independente com decibelímetro, termopar e ciclos reais de uso.', '/assets/images/author-marina.webp', 'https://www.linkedin.com/in/marina-vasconcelos-reviews'),
-(2, 'Rafael Alencar', 'rafael-alencar', 'Especialista em Automação Residencial e Limpeza', 'Analista de produtos domésticos focado em robôs aspiradores, ergonomia de cozinha e durabilidade de materiais plásticos e revestimentos antiaderentes.', '/assets/images/author-rafael.webp', 'https://www.linkedin.com/in/rafael-alencar-casa');
+(1, 'Marina Vasconcelos', 'marina-vasconcelos', 'Editora-Chefe de Eletroportáteis e Testes de Consumo', 'Engenheira de Alimentos e jornalista técnica com 9 anos de experiência testando eletrodomésticos em laboratório independente com decibelímetro, termopar e ciclos reais de uso.', '/src/assets/images/author_marina_portrait_1796601171854.jpg', 'https://www.linkedin.com/in/marina-vasconcelos-reviews'),
+(2, 'Rafael Alencar', 'rafael-alencar', 'Especialista em Automação Residencial e Limpeza', 'Analista de produtos domésticos focado em robôs aspiradores, ergonomia de cozinha e durabilidade de materiais plásticos e revestimentos antiaderentes.', '/src/assets/images/author_marina_portrait_1796601171854.jpg', 'https://www.linkedin.com/in/rafael-alencar-casa');
 
 INSERT INTO `categorias` (`id`, `nome`, `slug`, `descricao_seo`) VALUES
 (1, 'Cozinha', 'cozinha', 'Reviews independentes e comparativos técnicos de air fryers, cafeteiras, panelas elétricas e utensílios de cozinha.'),
@@ -135,7 +127,7 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
  'Compare capacidade real, potência, ruído em decibéis, durabilidade do antiaderente e preço das melhores air fryers testadas em 2026.',
  'A <strong>Philips Walita Série 3000 XL (6,2L)</strong> é a melhor air fryer geral de 2026 nos testes do CasaFácil Reviews (nota 9,4/10), combinando aquecimento uniforme RapidAir, baixo ruído (52 dB) e garantia de 2 anos. Para quem busca economia, a <strong>Mondial Grand Family Inox 5,5L</strong> entrega o melhor custo-benefício abaixo de R$ 360.',
  '<p>Para identificar quais fritadeiras sem óleo realmente entregam alimentos crocantes sem ressecar e sem descascar o antiaderente após poucos meses, submetemos 6 dos modelos mais vendidos do Brasil a 60 ciclos padronizados de preparo e lavagem.</p><h2>Como avaliamos cada fritadeira elétrica</h2><p>Em vez de confiar apenas na litragem declarada pelo fabricante, medimos a área útil em camada única com 500 g de batatas palito congeladas, aferimos a variação térmica interna com termopar e registramos o nível sonoro a 50 cm de distância.</p><h3>Qual capacidade escolher para sua casa?</h3><p>Casais e cozinhas compactas são bem atendidos por cestos de 4,0 L (como a Oster Compact Digital). Famílias de 3 a 5 pessoas ganham agilidade com cestos quadrados entre 5,0 L e 6,2 L, evitando empilhar alimentos e comprometendo a circulação de ar quente.</p>',
- '/assets/images/guia-air-fryer-2026.webp',
+ '/src/assets/images/guide_airfryer_kitchen_1796601171414.jpg',
  'Air fryer digital preta em bancada de cozinha com cesto de batatas douradas',
  1, 1, '2026-01-15 09:00:00', '2026-12-06 10:30:00', 1,
  '[{"pergunta":"Qual a melhor air fryer custo-benefício de 2026?","resposta":"A Mondial Grand Family Inox 5,5L recebeu nota 8,9 nos nossos testes e oferece cesto quadrado amplo de 1900W na faixa de R$ 349, sendo a campeã em custo-benefício."},{"pergunta":"Air fryer com painel digital estraga mais fácil que a analógica?","resposta":"Os painéis digitais touch modernos possuem boa vedação contra vapor, mas modelos analógicos ainda levam vantagem em regiões com oscilação elétrica frequente ou para quem prefere botões mecânicos simples."},{"pergunta":"Como evitar que o antiaderente do cesto descasque?","resposta":"Evite choques térmicos colocando o cesto quente direto na água fria, nunca utilize o lado abrasivo da esponja e prefira espátulas de silicone ao retirar alimentos."}]',
@@ -147,7 +139,7 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
  'Testamos autonomia real, desvio de obstáculos, altura para passar sob móveis e ruído dos melhores robôs aspiradores com mapeamento inteligente.',
  'Modelos com navegação <strong>LiDAR a laser</strong> reduzem o tempo de limpeza em até 45% em apartamentos mobiliados, evitando colisões aleatórias e retomando a faxina do ponto exato após recarga.',
  '<p>Testamos 5 robôs aspiradores em pisos laminados, porcelanatos e tapetes de pelo baixo com pelos de animais e farelos finos. A navegação inteligente LiDAR faz toda a diferença na cobertura completa de cômodos sem repetir trajetos.</p>',
- '/assets/images/guia-robo-aspirador.webp',
+ '/src/assets/images/guide_robot_vacuum_1796601171385.jpg',
  'Robô aspirador preto limpando piso de madeira em sala iluminada',
  2, 2, '2026-02-10 11:00:00', '2026-11-28 14:15:00', 1,
  '[{"pergunta":"Robô aspirador substitui a vassoura e o aspirador tradicional?","resposta":"Para manutenção diária de poeira, cabelos e pelos de pets, sim. Para cantos altos, estofados e sujeiras pesadas ocasionais, um aspirador vertical complementar continua útil."}]',
@@ -159,7 +151,7 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
  'Comparamos vedação contra umidade, empilhamento modular, resistência a quedas e custo por litro dos principais kits de potes herméticos.',
  'Potes de <strong>vidro borossilicato com anel de silicone removível</strong> mantêm grãos crocantes por mais tempo e não retêm odores, enquanto kits de <strong>acrílico espesso livre de BPA</strong> são mais leves e seguros para prateleiras altas.',
  '<p>Analisamos 8 linhas de potes organizadores submetendo arroz, aveia e café moído a testes de umidade relativa durante 30 dias para medir a eficiência real das travas herméticas.</p>',
- '/assets/images/guia-organizacao-despensa.webp',
+ '/src/assets/images/guide_kitchen_org_1796601171970.jpg',
  'Despensa organizada com potes herméticos transparentes e etiquetas em prateleiras de madeira',
  3, 1, '2026-03-04 08:30:00', '2026-11-20 16:00:00', 1,
  '[{"pergunta":"Pote hermético evita carunchos e umidade no arroz e café?","resposta":"Sim, desde que possua anel de vedação em silicone íntegro e trava firme nas quatro abas ou sistema de vácuo na tampa."}]',
