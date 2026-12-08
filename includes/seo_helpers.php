@@ -163,7 +163,6 @@ function buildArticleJsonLd(array $artigo, array $produtos): string
     if (count($produtos) > 0) {
         $items = [];
         foreach ($produtos as $prod) {
-            $ratingValue = number_format((float)$prod['nota_avaliacao'], 1, '.', '');
             $items[] = [
                 '@type' => 'ListItem',
                 'position' => (int)$prod['posicao_ranking'],
@@ -172,19 +171,7 @@ function buildArticleJsonLd(array $artigo, array $produtos): string
                     'name' => $prod['nome_produto'],
                     'image' => resolveImageUrl((string)$prod['imagem_produto_url']),
                     'description' => $prod['especificacao_principal'],
-                    'review' => [
-                        '@type' => 'Review',
-                        'reviewRating' => [
-                            '@type' => 'Rating',
-                            'ratingValue' => $ratingValue,
-                            'bestRating' => '10',
-                            'worstRating' => '0',
-                        ],
-                        'author' => [
-                            '@type' => 'Person',
-                            'name' => $artigo['autor_nome'],
-                        ],
-                    ],
+
                 ],
             ];
         }
