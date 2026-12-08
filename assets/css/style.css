@@ -216,3 +216,19 @@ h1, h2, h3 { line-height: 1.22; letter-spacing: -0.02em; }
   .nav-search { width: 240px; }
   .guides-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Componentes editoriais de SEO */
+.article-toc { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; margin: 0 0 1.5rem; }
+.article-toc__title, .product-specs__heading { font-size: 1rem; font-weight: 800; margin-bottom: .65rem; }
+.toc-list { padding-left: 1.25rem; display: grid; gap: .35rem; }
+.toc-list__item--sub { margin-left: 1rem; font-size: .92rem; }
+.toc-list a { text-decoration: underline; text-underline-offset: 2px; }
+.product-specs { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.product-specs .spec-chip { display: inline-flex; }
+.author-profile { display: grid; grid-template-columns: 140px 1fr; gap: 1.5rem; align-items: center; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.author-profile img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.author-profile h1 { font-size: 1.8rem; margin-bottom: .35rem; }
+.author-profile__role { color: var(--secondary-text); font-weight: 700; margin-bottom: .5rem; }
+.author-articles { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+@media (max-width: 560px) { .author-profile { grid-template-columns: 1fr; } }
+@media (min-width: 640px) { .author-articles { grid-template-columns: repeat(2, 1fr); } }
