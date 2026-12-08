@@ -107,7 +107,7 @@ require __DIR__ . '/includes/header.php';
       </aside>
 
       <?php if (count($produtos) > 0): ?>
-      <section class="comparison-section" aria-label="Tabela comparativa rápida">
+      <section id="comparativo-produtos" class="comparison-section" aria-label="Tabela comparativa rápida">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
           <h2 class="comparison-section__title">Comparativo Rápido dos Modelos Testados</h2>
           <a href="<?= e(baseUrl('comparativo')) ?>" style="font-size:0.88rem;font-weight:700;">Ver tabela técnica completa →</a>
@@ -161,7 +161,7 @@ require __DIR__ . '/includes/header.php';
         </div>
       </section>
 
-      <section class="products-list" aria-label="Análises individuais">
+      <section id="analises-individuais" class="products-list" aria-label="Análises individuais">
         <?php foreach ($produtos as $prod):
           $pros = array_filter(array_map('trim', explode("\n", (string)$prod['pros_lista'])));
           $contras = array_filter(array_map('trim', explode("\n", (string)$prod['contras_lista'])));
@@ -191,12 +191,12 @@ require __DIR__ . '/includes/header.php';
                 <h2 class="product-card__title"><?= (int)$prod['posicao_ranking'] ?>. <?= e($prod['nome_produto']) ?></h2>
                 <p class="product-card__subtitle"><?= e($prod['especificacao_principal']) ?></p>
                 <h3 class="product-specs__heading">Ficha técnica</h3>
-                <ul class="product-specs" aria-label="Ficha técnica do produto">
+                <div class="product-specs" aria-label="Ficha técnica do produto">
                   <?php if (!empty($prod['capacidade_label'])): ?><span class="spec-chip"><?= e($prod['capacidade_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['potencia_label'])): ?><span class="spec-chip"><?= e($prod['potencia_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['painel_label'])): ?><span class="spec-chip"><?= e($prod['painel_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['ruido_label'])): ?><span class="spec-chip"><?= e($prod['ruido_label']) ?></span><?php endif; ?>
-                </ul>
+                </div>
               </div>
             </div>
 
@@ -242,14 +242,14 @@ require __DIR__ . '/includes/header.php';
       <?php endif; ?>
 
       <section class="section" style="padding-block: 0 2rem;">
-        <div class="article-content">
+        <div id="conteudo-completo" class="article-content">
           <?= $indiceHtml ?>
           <?= $conteudoComIndice ?>
         </div>
       </section>
 
       <?php if (count($faqs) > 0): ?>
-      <section class="faq-section" aria-label="Perguntas Frequentes">
+      <section id="perguntas-frequentes" class="faq-section" aria-label="Perguntas Frequentes">
         <h2 class="faq-section__title">Perguntas Frequentes</h2>
         <div class="faq-list">
           <?php foreach ($faqs as $faq): ?>
