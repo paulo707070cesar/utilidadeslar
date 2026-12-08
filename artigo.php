@@ -140,7 +140,7 @@ require __DIR__ . '/includes/header.php';
                         decoding="async"
                         class="compare-table__thumb"
                       >
-                      <a href="#produto-<?= (int)$prod['posicao_ranking'] ?>" class="compare-table__name">
+                      <a href="<?= e(baseUrl('review/' . (int)$prod['id'] . '-' . slugifyText((string)$prod['nome_produto']))) ?>" class="compare-table__name">
                         <?= e($prod['nome_produto']) ?>
                       </a>
                     </div>
@@ -188,7 +188,7 @@ require __DIR__ . '/includes/header.php';
                 >
               </div>
               <div>
-                <h2 class="product-card__title"><?= (int)$prod['posicao_ranking'] ?>. <?= e($prod['nome_produto']) ?></h2>
+                <h2 class="product-card__title"><a href="<?= e(baseUrl('review/' . (int)$prod['id'] . '-' . slugifyText((string)$prod['nome_produto']))) ?>"><?= (int)$prod['posicao_ranking'] ?>. <?= e($prod['nome_produto']) ?></a></h2>
                 <p class="product-card__subtitle"><?= e($prod['especificacao_principal']) ?></p>
                 <h3 class="product-specs__heading">Ficha técnica</h3>
                 <div class="product-specs" aria-label="Ficha técnica do produto">
