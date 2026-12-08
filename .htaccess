@@ -21,6 +21,7 @@ DirectoryIndex index.php
   RewriteRule ^comparativo/?$ comparativo.php [L,QSA]
   RewriteRule ^categoria/([a-z0-9-]+)/?$ index.php?categoria=$1 [L,QSA]
   RewriteRule ^pagina/([a-z0-9-]+)/?$ pagina.php?slug=$1 [L,QSA]
+  RewriteRule ^autor/([a-z0-9-]+)/?$ autor.php?slug=$1 [L,QSA]
   RewriteRule ^([a-z0-9-]+)/?$ artigo.php?slug=$1 [L,QSA]
 </IfModule>
 
