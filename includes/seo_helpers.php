@@ -159,7 +159,7 @@ function buildArticleJsonLd(array $artigo, array $produtos): string
         ],
     ];
 
-    // 3. Schema ItemList / Product com AggregateRating
+    // 3. Schema ItemList / Product sem avaliações agregadas artificiais
     if (count($produtos) > 0) {
         $items = [];
         foreach ($produtos as $prod) {
