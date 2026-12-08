@@ -101,12 +101,48 @@ require __DIR__ . '/includes/header.php';
         </div>
       </header>
 
+      <aside class="affiliate-disclosure affiliate-disclosure--top" aria-label="Aviso de afiliado">
+        <strong>Aviso de afiliado:</strong> Esta página contém links de afiliados. Podemos receber comissão por compras qualificadas, sem custo adicional para você. Preços e disponibilidade devem ser confirmados diretamente na loja.
+      </aside>
+
       <aside class="featured-snippet" aria-label="Resposta direta">
-        <div class="featured-snippet__label">Resumo Direto do Teste</div>
+        <div class="featured-snippet__label">Resumo da seleção editorial</div>
         <div class="featured-snippet__text"><?= $artigo['resumo_snippet'] ?></div>
       </aside>
 
       <?php if (count($produtos) > 0): ?>
+      <?php
+        $escolhaPrincipal = $produtos[0];
+        $melhorCustoBeneficio = null;
+        foreach ($produtos as $produtoCandidato) {
+            if (stripos((string)$produtoCandidato['selo_destaque'], 'custo-benef') !== false) {
+                $melhorCustoBeneficio = $produtoCandidato;
+                break;
+            }
+        }
+        if ($melhorCustoBeneficio === null && isset($produtos[1])) {
+            $melhorCustoBeneficio = $produtos[1];
+        }
+      ?>
+      <section class="hero-picks" aria-label="Nossas principais escolhas">
+        <h2 class="comparison-section__title">Nossa Escolha</h2>
+        <div class="hero-picks__grid">
+          <article class="hero-pick hero-pick--primary">
+            <span class="hero-pick__eyebrow">Melhor escolha geral</span>
+            <h3><?= e($escolhaPrincipal['nome_produto']) ?></h3>
+            <p><?= e($escolhaPrincipal['selo_destaque']) ?> · <?= e($escolhaPrincipal['especificacao_principal']) ?></p>
+            <a class="btn-cta" href="<?= e(baseUrl('review/' . (int)$escolhaPrincipal['id'] . '-' . slugifyText((string)$escolhaPrincipal['nome_produto']))) ?>">Ver análise</a>
+          </article>
+          <?php if ($melhorCustoBeneficio): ?>
+          <article class="hero-pick">
+            <span class="hero-pick__eyebrow">Melhor custo-benefício</span>
+            <h3><?= e($melhorCustoBeneficio['nome_produto']) ?></h3>
+            <p><?= e($melhorCustoBeneficio['selo_destaque']) ?> · <?= e($melhorCustoBeneficio['especificacao_principal']) ?></p>
+            <a class="btn-cta" href="<?= e(baseUrl('review/' . (int)$melhorCustoBeneficio['id'] . '-' . slugifyText((string)$melhorCustoBeneficio['nome_produto']))) ?>">Ver análise</a>
+          </article>
+          <?php endif; ?>
+        </div>
+      </section>
       <section id="comparativo-produtos" class="comparison-section" aria-label="Tabela comparativa rápida">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
           <h2 class="comparison-section__title">Comparativo Rápido dos Modelos Testados</h2>
@@ -118,17 +154,15 @@ require __DIR__ . '/includes/header.php';
           <table class="compare-table">
             <thead>
               <tr>
-                <th>Posição</th>
-                <th>Produto</th>
-                <th>Destaque</th>
-                <th>Nota</th>
-                <th>Onde Comprar</th>
+                <th>Modelo</th>
+                <th>Destaque / indicação</th>
+                <th>Ficha rápida</th>
+                <th>Link</th>
               </tr>
             </thead>
             <tbody>
               <?php foreach ($produtos as $prod): ?>
                 <tr class="<?= (int)$prod['posicao_ranking'] === 1 ? 'compare-table__row--winner' : '' ?>">
-                  <td><strong>#<?= (int)$prod['posicao_ranking'] ?></strong></td>
                   <td>
                     <div class="compare-table__product">
                       <img
@@ -146,7 +180,7 @@ require __DIR__ . '/includes/header.php';
                     </div>
                   </td>
                   <td><span class="compare-table__badge compare-table__badge--top"><?= e($prod['selo_destaque']) ?></span></td>
-                  <td><span class="score-badge <?= (int)$prod['posicao_ranking'] === 1 ? 'score-badge--top' : '' ?>"><?= e(number_format((float)$prod['nota_avaliacao'], 1, '.', '')) ?></span></td>
+                  <td><?= e(trim((string)$prod['capacidade_label'] . ' · ' . (string)$prod['potencia_label'], ' ·')) ?></td>
                   <td>
                     <?php if (!empty($prod['link_afiliado_amazon'])): ?>
                       <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">
@@ -281,7 +315,7 @@ require __DIR__ . '/includes/header.php';
         </aside>
 
         <div class="affiliate-disclosure">
-          <strong>Transparência Editorial:</strong> Todos os links de compra nesta página possuem identificação de afiliado (<code>rel="nofollow sponsored noopener"</code>). Ao adquirir um produto através deles, você apoia a realização de novos testes independentes sem pagar nada a mais.
+          <strong>Transparência Editorial:</strong> Esta página pode conter links de afiliados identificados com <code>rel="nofollow sponsored noopener"</code>. Podemos receber comissão por compras qualificadas, sem custo adicional para você. Preços e disponibilidade devem ser conferidos na loja.
         </div>
       </div>
     </div>
