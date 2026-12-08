@@ -74,8 +74,6 @@ require __DIR__ . '/includes/header.php';
                 <th>Capacidade</th>
                 <th>Potência</th>
                 <th>Painel</th>
-                <th>Ruído</th>
-                <th>Nota</th>
                 
                 <th>Onde Comprar</th>
               </tr>
@@ -113,8 +111,6 @@ require __DIR__ . '/includes/header.php';
                   <td><?= e($prod['capacidade_label']) ?></td>
                   <td><?= e($prod['potencia_label']) ?></td>
                   <td><?= e($prod['painel_label']) ?></td>
-                  <td><?= e($prod['ruido_label']) ?></td>
-                  <td><span class="score-badge <?= (int)$prod['posicao_ranking'] === 1 ? 'score-badge--top' : '' ?>"><?= e(number_format((float)$prod['nota_avaliacao'], 1, '.', '')) ?></span></td>
                   <td>
                     <div class="compare-actions">
                       <?php if (!empty($prod['link_afiliado_amazon'])): ?>
