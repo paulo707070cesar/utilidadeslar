@@ -42,12 +42,48 @@ function resolveImageUrl(string $url): string
 
 /**
  * Gera o bloco JSON-LD completo para página de Artigo/Review:
- * Article + BreadcrumbList + ItemList (Product + AggregateRating) + FAQPage.
+ * Article + BreadcrumbList + ItemList + FAQPage.
  *
  * @param array<string, mixed> $artigo
  * @param array<int, array<string, mixed>> $produtos
  * @return string
  */
+
+/** Gera índice clicável e IDs estáveis para os subtítulos do conteúdo editorial. */
+function renderArticleWithToc(string $html): array
+{
+    $items = [];
+    $used = [];
+    $content = preg_replace_callback('/<(h2|h3)([^>]*)>(.*?)<\\/\\1>/is', function ($m) use (&$items, &$used) {
+        $tag = strtolower($m[1]);
+        $attrs = $m[2];
+        $inner = $m[3];
+        $label = trim(html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        if ($label === '') return $m[0];
+        if (preg_match('/\\bid=["\\']([^"\\']+)["\\']/i', $attrs, $idMatch)) {
+            $id = $idMatch[1];
+        } else {
+            $base = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $label) ?: $label;
+            $id = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $base), '-'));
+            if ($id === '') $id = 'secao';
+            $candidate = $id; $n = 2;
+            while (isset($used[$candidate])) $candidate = $id . '-' . $n++;
+            $id = $candidate;
+            $attrs .= ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"';
+        }
+        $used[$id] = true;
+        $items[] = ['id' => $id, 'label' => $label, 'level' => $tag];
+        return '<' . $tag . $attrs . '>' . $inner . '</' . $tag . '>';
+    }, $html) ?? $html;
+    if (count($items) < 2) return [$content, ''];
+    $links = '';
+    foreach ($items as $item) {
+        $class = $item['level'] === 'h3' ? ' toc-list__item--sub' : '';
+        $links .= '<li class="toc-list__item' . $class . '"><a href="#' . htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($item['label'], ENT_QUOTES, 'UTF-8') . '</a></li>';
+    }
+    return [$content, '<nav class="article-toc" aria-label="Índice do artigo"><h2 class="article-toc__title">Neste artigo</h2><ol class="toc-list">' . $links . '</ol></nav>'];
+}
+
 function buildArticleJsonLd(array $artigo, array $produtos): string
 {
     $canonicalUrl = baseUrl($artigo['slug']);
