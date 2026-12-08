@@ -50,6 +50,12 @@ function resolveImageUrl(string $url): string
  */
 
 /** Gera índice clicável e IDs estáveis para os subtítulos do conteúdo editorial. */
+function slugifyText(string $value): string
+{
+    $ascii = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) ?: $value;
+    return strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $ascii), '-'));
+}
+
 function renderArticleWithToc(string $html): array
 {
     $items = [];
