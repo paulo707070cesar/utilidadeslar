@@ -75,7 +75,10 @@ function renderArticleWithToc(string $html): array
         $items[] = ['id' => $id, 'label' => $label, 'level' => $tag];
         return '<' . $tag . $attrs . '>' . $inner . '</' . $tag . '>';
     }, $html) ?? $html;
-    if (count($items) < 2) return [$content, ''];
+    if (count($items) < 2) {
+        $items[] = ['id' => 'conteudo-completo', 'label' => 'Conteúdo completo', 'level' => 'h2'];
+        $items[] = ['id' => 'perguntas-frequentes', 'label' => 'Perguntas frequentes', 'level' => 'h2'];
+    }
     $links = '';
     foreach ($items as $item) {
         $class = $item['level'] === 'h3' ? ' toc-list__item--sub' : '';
