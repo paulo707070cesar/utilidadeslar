@@ -120,9 +120,7 @@ require __DIR__ . '/includes/header.php';
                 break;
             }
         }
-        if ($melhorCustoBeneficio === null && isset($produtos[1])) {
-            $melhorCustoBeneficio = $produtos[1];
-        }
+        // Só exibe o destaque de custo-benefício quando o cadastro identifica esse selo.
       ?>
       <section class="hero-picks" aria-label="Nossas principais escolhas">
         <h2 class="comparison-section__title">Nossa Escolha</h2>
@@ -145,7 +143,7 @@ require __DIR__ . '/includes/header.php';
       </section>
       <section id="comparativo-produtos" class="comparison-section" aria-label="Tabela comparativa rápida">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
-          <h2 class="comparison-section__title">Comparativo Rápido dos Modelos Testados</h2>
+          <h2 class="comparison-section__title">Comparativo rápido dos modelos</h2>
           <a href="<?= e(baseUrl('comparativo')) ?>" style="font-size:0.88rem;font-weight:700;">Ver tabela técnica completa →</a>
         </div>
         <p class="comparison-section__hint">Deslize horizontalmente no celular para visualizar todas as colunas.</p>
