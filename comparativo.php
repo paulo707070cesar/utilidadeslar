@@ -58,7 +58,7 @@ require __DIR__ . '/includes/header.php';
             <button type="button" class="category-pill" data-filter="familia">Família (5L+)</button>
             <button type="button" class="category-pill" data-filter="compacta">Compactas (até 4L)</button>
             <button type="button" class="category-pill" data-filter="digital">Painel Digital</button>
-            <button type="button" class="category-pill" data-filter="economia">Até R$ 400</button>
+            
           </div>
           <span class="compare-count" id="compare-count">Exibindo <?= count($produtos) ?> de <?= count($produtos) ?> modelos testados</span>
         </div>
@@ -76,7 +76,7 @@ require __DIR__ . '/includes/header.php';
                 <th>Painel</th>
                 <th>Ruído</th>
                 <th>Nota</th>
-                <th>Preço Médio</th>
+                
                 <th>Onde Comprar</th>
               </tr>
             </thead>
@@ -87,9 +87,6 @@ require __DIR__ . '/includes/header.php';
                 $tags[] = $cap >= 5.0 ? 'familia' : 'compacta';
                 if (stripos((string)$prod['painel_label'], 'digital') !== false) {
                     $tags[] = 'digital';
-                }
-                if ((float)$prod['preco_medio'] <= 400) {
-                    $tags[] = 'economia';
                 }
               ?>
                 <tr class="<?= (int)$prod['posicao_ranking'] === 1 ? 'compare-table__row--winner' : '' ?>" data-tags="<?= e(implode(' ', $tags)) ?>">
@@ -118,14 +115,13 @@ require __DIR__ . '/includes/header.php';
                   <td><?= e($prod['painel_label']) ?></td>
                   <td><?= e($prod['ruido_label']) ?></td>
                   <td><span class="score-badge <?= (int)$prod['posicao_ranking'] === 1 ? 'score-badge--top' : '' ?>"><?= e(number_format((float)$prod['nota_avaliacao'], 1, '.', '')) ?></span></td>
-                  <td class="price-cell">R$ <?= e(number_format((float)$prod['preco_medio'], 0, ',', '.')) ?></td>
                   <td>
                     <div class="compare-actions">
                       <?php if (!empty($prod['link_afiliado_amazon'])): ?>
-                        <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Ver na Amazon</a>
+                        <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Conferir oferta</a>
                       <?php endif; ?>
                       <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
-                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Mercado Livre</a>
+                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Conferir oferta</a>
                       <?php endif; ?>
                     </div>
                   </td>
@@ -151,7 +147,7 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="affiliate-disclosure" style="margin-top: 1.5rem;">
-          <strong>Transparência Editorial:</strong> Preços médios levantados em Dezembro de 2026 nos principais varejistas brasileiros e sujeitos a variação diária. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia nossos testes sem pagar nada a mais por isso. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
+          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia nossos testes sem pagar nada a mais por isso. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
         </div>
       </div>
     </section>
