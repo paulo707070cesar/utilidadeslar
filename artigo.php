@@ -201,10 +201,6 @@ require __DIR__ . '/includes/header.php';
           <article id="produto-<?= (int)$prod['posicao_ranking'] ?>" class="product-card <?= (int)$prod['posicao_ranking'] === 1 ? 'product-card--winner' : '' ?>">
             <div class="product-card__top-bar">
               <span class="rank-badge"><?= e($prod['selo_destaque']) ?></span>
-              <div class="score-pill">
-                <span class="score-pill__value"><?= e(number_format((float)$prod['nota_avaliacao'], 1, '.', '')) ?></span>
-                <span class="score-pill__max">/ 10</span>
-              </div>
             </div>
 
             <div class="product-card__overview">
@@ -227,7 +223,6 @@ require __DIR__ . '/includes/header.php';
                   <?php if (!empty($prod['capacidade_label'])): ?><span class="spec-chip"><?= e($prod['capacidade_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['potencia_label'])): ?><span class="spec-chip"><?= e($prod['potencia_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['painel_label'])): ?><span class="spec-chip"><?= e($prod['painel_label']) ?></span><?php endif; ?>
-                  <?php if (!empty($prod['ruido_label'])): ?><span class="spec-chip"><?= e($prod['ruido_label']) ?></span><?php endif; ?>
                 </div>
               </div>
             </div>
