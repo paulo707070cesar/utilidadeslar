@@ -57,6 +57,7 @@ $seoDescription = $artigo['meta_description'];
 $seoCanonical = baseUrl($artigo['slug']);
 $seoOgImage = resolveImageUrl((string)$artigo['imagem_destaque_url']);
 $seoOgType = 'article';
+[$conteudoComIndice, $indiceHtml] = renderArticleWithToc((string)$artigo['conteudo_html']);
 $seoJsonLd = buildArticleJsonLd($artigo, $produtos);
 $activeNav = $artigo['categoria_slug'];
 
@@ -94,7 +95,7 @@ require __DIR__ . '/includes/header.php';
             class="author-mini__avatar"
           >
           <div class="author-mini__info">
-            <span class="author-mini__name"><?= e($artigo['autor_nome']) ?></span>
+            <a class="author-mini__name" href="<?= e(baseUrl('autor/' . $artigo['autor_slug'])) ?>"><?= e($artigo['autor_nome']) ?></a>
             <span class="author-mini__role"><?= e($artigo['autor_cargo']) ?></span>
           </div>
         </div>
@@ -189,12 +190,13 @@ require __DIR__ . '/includes/header.php';
               <div>
                 <h2 class="product-card__title"><?= (int)$prod['posicao_ranking'] ?>. <?= e($prod['nome_produto']) ?></h2>
                 <p class="product-card__subtitle"><?= e($prod['especificacao_principal']) ?></p>
-                <div class="product-specs">
+                <h3 class="product-specs__heading">Ficha técnica</h3>
+                <ul class="product-specs" aria-label="Ficha técnica do produto">
                   <?php if (!empty($prod['capacidade_label'])): ?><span class="spec-chip"><?= e($prod['capacidade_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['potencia_label'])): ?><span class="spec-chip"><?= e($prod['potencia_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['painel_label'])): ?><span class="spec-chip"><?= e($prod['painel_label']) ?></span><?php endif; ?>
                   <?php if (!empty($prod['ruido_label'])): ?><span class="spec-chip"><?= e($prod['ruido_label']) ?></span><?php endif; ?>
-                </div>
+                </ul>
               </div>
             </div>
 
@@ -203,7 +205,7 @@ require __DIR__ . '/includes/header.php';
                 <h3 class="pros-box__heading">Pontos Positivos</h3>
                 <ul class="pros-cons-list">
                   <?php foreach ($pros as $item): ?>
-                    <li><span class="pros-cons-list__icon">+</span><span><?= e($item) ?></span></li>
+                    <li><span class="pros-cons-list__icon" aria-hidden="true">✓</span><span><?= e($item) ?></span></li>
                   <?php endforeach; ?>
                 </ul>
               </div>
@@ -211,7 +213,7 @@ require __DIR__ . '/includes/header.php';
                 <h3 class="cons-box__heading">Pontos de Atenção</h3>
                 <ul class="pros-cons-list">
                   <?php foreach ($contras as $item): ?>
-                    <li><span class="pros-cons-list__icon">−</span><span><?= e($item) ?></span></li>
+                    <li><span class="pros-cons-list__icon" aria-hidden="true">✕</span><span><?= e($item) ?></span></li>
                   <?php endforeach; ?>
                 </ul>
               </div>
@@ -220,17 +222,17 @@ require __DIR__ . '/includes/header.php';
             <div class="product-ctas">
               <?php if (!empty($prod['link_afiliado_amazon'])): ?>
                 <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--amazon">
-                  Ver menor preço na Amazon
+                  Conferir oferta
                 </a>
               <?php endif; ?>
               <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
                 <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--ml">
-                  Conferir no Mercado Livre
+                  Conferir oferta
                 </a>
               <?php endif; ?>
               <?php if (!empty($prod['link_afiliado_shopee'])): ?>
                 <a href="<?= e($prod['link_afiliado_shopee']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--ml">
-                  Ver na Shopee
+                  Conferir oferta
                 </a>
               <?php endif; ?>
             </div>
@@ -241,7 +243,8 @@ require __DIR__ . '/includes/header.php';
 
       <section class="section" style="padding-block: 0 2rem;">
         <div class="article-content">
-          <?= $artigo['conteudo_html'] ?>
+          <?= $indiceHtml ?>
+          <?= $conteudoComIndice ?>
         </div>
       </section>
 
@@ -271,7 +274,7 @@ require __DIR__ . '/includes/header.php';
             class="author-box__avatar"
           >
           <div>
-            <h3 class="author-box__name"><?= e($artigo['autor_nome']) ?></h3>
+            <h3 class="author-box__name"><a href="<?= e(baseUrl('autor/' . $artigo['autor_slug'])) ?>"><?= e($artigo['autor_nome']) ?></a></h3>
             <p style="font-size:0.84rem;font-weight:600;color:var(--secondary-text);margin-bottom:0.35rem;"><?= e($artigo['autor_cargo']) ?></p>
             <p class="author-box__bio"><?= e($artigo['autor_bio']) ?></p>
           </div>
