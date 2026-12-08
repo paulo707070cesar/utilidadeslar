@@ -10,7 +10,7 @@ require_once __DIR__ . '/includes/seo_helpers.php';
 
 $pdo = getPDO();
 $stmt = $pdo->query(
-    "SELECT p.*, a.slug AS artigo_slug
+    "SELECT p.*, a.slug AS artigo_slug, a.data_atualizacao
      FROM produtos_review p
      INNER JOIN artigos a ON a.id = p.artigo_id
      WHERE a.slug = 'melhor-air-fryer-2026'
@@ -18,8 +18,8 @@ $stmt = $pdo->query(
 );
 $produtos = $stmt->fetchAll();
 
-$seoTitle = 'Tabela Comparativa Completa: Air Fryers 2026 — ' . SITE_NAME;
-$seoDescription = 'Compare lado a lado especificações, ruído, capacidade, potência, nota técnica e preços das principais air fryers testadas em 2026.';
+$seoTitle = 'Tabela comparativa de air fryers 2026 — ' . SITE_NAME;
+$seoDescription = 'Compare os principais dados informados para cada modelo e confira preço e disponibilidade diretamente nas lojas parceiras.';
 $seoCanonical = baseUrl('comparativo');
 $activeNav = 'comparativo';
 
@@ -40,11 +40,11 @@ require __DIR__ . '/includes/header.php';
         <div class="compare-hero__top">
           <div class="article-header__badges">
             <span class="badge-teal">Tabela Técnica · <?= count($produtos) ?> Modelos</span>
-            <span class="badge-updated">Atualizado em Dezembro de 2026</span>
+            <span class="badge-updated">Atualização: <?= e(formatPtMonthYear((string)($produtos[0]['data_atualizacao'] ?? date('Y-m-d')))) ?></span>
           </div>
-          <h1 class="compare-hero__title">Tabela Comparativa Completa: Melhores Air Fryers de 2026</h1>
+          <h1 class="compare-hero__title">Tabela comparativa: melhores air fryers de 2026</h1>
           <p class="compare-hero__subtitle">
-            Compare lado a lado capacidade real do cesto, potência medida, nível de ruído, tipo de painel, nota técnica e faixa de preço atualizada nos principais varejistas do Brasil.
+            Compare capacidade, potência, painel e outras especificações informadas no cadastro. Consulte a loja parceira para verificar preço e disponibilidade.
           </p>
         </div>
       </div>
@@ -58,9 +58,9 @@ require __DIR__ . '/includes/header.php';
             <button type="button" class="category-pill" data-filter="familia">Família (5L+)</button>
             <button type="button" class="category-pill" data-filter="compacta">Compactas (até 4L)</button>
             <button type="button" class="category-pill" data-filter="digital">Painel Digital</button>
-            <button type="button" class="category-pill" data-filter="economia">Até R$ 400</button>
+            
           </div>
-          <span class="compare-count" id="compare-count">Exibindo <?= count($produtos) ?> de <?= count($produtos) ?> modelos testados</span>
+          <span class="compare-count" id="compare-count">Exibindo <?= count($produtos) ?> modelos</span>
         </div>
 
         <p class="comparison-section__hint">Deslize horizontalmente no celular para comparar todas as colunas técnicas.</p>
@@ -74,9 +74,7 @@ require __DIR__ . '/includes/header.php';
                 <th>Capacidade</th>
                 <th>Potência</th>
                 <th>Painel</th>
-                <th>Ruído</th>
-                <th>Nota</th>
-                <th>Preço Médio</th>
+                
                 <th>Onde Comprar</th>
               </tr>
             </thead>
@@ -87,9 +85,6 @@ require __DIR__ . '/includes/header.php';
                 $tags[] = $cap >= 5.0 ? 'familia' : 'compacta';
                 if (stripos((string)$prod['painel_label'], 'digital') !== false) {
                     $tags[] = 'digital';
-                }
-                if ((float)$prod['preco_medio'] <= 400) {
-                    $tags[] = 'economia';
                 }
               ?>
                 <tr class="<?= (int)$prod['posicao_ranking'] === 1 ? 'compare-table__row--winner' : '' ?>" data-tags="<?= e(implode(' ', $tags)) ?>">
@@ -105,7 +100,7 @@ require __DIR__ . '/includes/header.php';
                         decoding="async"
                       >
                       <div>
-                        <a href="<?= e(baseUrl($prod['artigo_slug'] . '#produto-' . (int)$prod['posicao_ranking'])) ?>" class="compare-table__name">
+                        <a href="<?= e(baseUrl('review/' . (int)$prod['id'] . '-' . slugifyText((string)$prod['nome_produto']))) ?>" class="compare-table__name">
                           <?= e($prod['nome_produto']) ?>
                         </a>
                         <span class="compare-table__sub"><?= e($prod['especificacao_principal']) ?></span>
@@ -116,16 +111,13 @@ require __DIR__ . '/includes/header.php';
                   <td><?= e($prod['capacidade_label']) ?></td>
                   <td><?= e($prod['potencia_label']) ?></td>
                   <td><?= e($prod['painel_label']) ?></td>
-                  <td><?= e($prod['ruido_label']) ?></td>
-                  <td><span class="score-badge <?= (int)$prod['posicao_ranking'] === 1 ? 'score-badge--top' : '' ?>"><?= e(number_format((float)$prod['nota_avaliacao'], 1, '.', '')) ?></span></td>
-                  <td class="price-cell">R$ <?= e(number_format((float)$prod['preco_medio'], 0, ',', '.')) ?></td>
                   <td>
                     <div class="compare-actions">
                       <?php if (!empty($prod['link_afiliado_amazon'])): ?>
-                        <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Ver na Amazon</a>
+                        <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Conferir oferta</a>
                       <?php endif; ?>
                       <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
-                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Mercado Livre</a>
+                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Conferir oferta</a>
                       <?php endif; ?>
                     </div>
                   </td>
@@ -138,20 +130,20 @@ require __DIR__ . '/includes/header.php';
         <div class="compare-criteria">
           <div class="criteria-card">
             <h2 class="criteria-card__title">1. Capacidade Útil Real</h2>
-            <p class="criteria-card__text">Medimos quantos gramas de batata cabem em camada única para assar por igual, sem depender apenas da litragem declarada na caixa.</p>
+            <p class="criteria-card__text">Considere a capacidade declarada pelo fabricante e o espaço útil do cesto. A experiência pode variar conforme o alimento e a quantidade preparada.</p>
           </div>
           <div class="criteria-card">
             <h2 class="criteria-card__title">2. Ruído e Isolamento Térmico</h2>
-            <p class="criteria-card__text">Registramos o nível sonoro a 50 cm de distância com decibelímetro calibrado e a temperatura externa da carcaça após 20 minutos a 200 °C.</p>
+            <p class="criteria-card__text">Confira as informações de ruído e segurança fornecidas pelo fabricante. Não apresentamos medições próprias sem registros de ensaio verificáveis.</p>
           </div>
           <div class="criteria-card">
             <h2 class="criteria-card__title">3. Resistência do Antiaderente</h2>
-            <p class="criteria-card__text">Submetemos cada cesto a 60 ciclos completos de preparo e lavagem para verificar sinais de descascamento ou retenção de gordura.</p>
+            <p class="criteria-card__text">Para preservar o revestimento, siga as orientações de limpeza e manutenção do manual de cada modelo.</p>
           </div>
         </div>
 
         <div class="affiliate-disclosure" style="margin-top: 1.5rem;">
-          <strong>Transparência Editorial:</strong> Preços médios levantados em Dezembro de 2026 nos principais varejistas brasileiros e sujeitos a variação diária. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia nossos testes sem pagar nada a mais por isso. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
+          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia nossos testes sem custo adicional para você. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
         </div>
       </div>
     </section>

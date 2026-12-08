@@ -67,7 +67,7 @@ $navCategorias = $pdoNav->query('SELECT id, nome, slug FROM categorias ORDER BY 
               <path d="M9.5 14.5l2 2 3.5-4"></path>
             </svg>
           </span>
-          <span>CasaFácil <span class="brand-logo__accent">Reviews</span></span>
+          <span>Utilidades <span class="brand-logo__accent">do Lar</span></span>
         </a>
 
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-collapse" aria-label="Abrir menu">

@@ -21,6 +21,8 @@ $artigos = $pdo->query(
 )->fetchAll();
 
 $categorias = $pdo->query('SELECT slug FROM categorias ORDER BY id ASC')->fetchAll();
+$autores = $pdo->query("SELECT slug FROM autores WHERE id IN (SELECT DISTINCT autor_id FROM artigos WHERE status = 'publicado') ORDER BY nome_completo ASC")->fetchAll();
+$produtos = $pdo->query("SELECT p.id, p.nome_produto FROM produtos_review p INNER JOIN artigos a ON a.id=p.artigo_id WHERE a.status='publicado' ORDER BY p.id ASC")->fetchAll();
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>
@@ -42,6 +44,12 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+<?php endforeach; ?>
+<?php foreach ($autores as $autor): ?>
+  <url><loc><?= e(baseUrl('autor/' . $autor['slug'])) ?></loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<?php endforeach; ?>
+<?php foreach ($produtos as $produto): ?>
+  <url><loc><?= e(baseUrl('review/' . (int)$produto['id'] . '-' . slugifyText((string)$produto['nome_produto']))) ?></loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <?php endforeach; ?>
 <?php foreach ($artigos as $artigo): ?>
   <url>
