@@ -102,7 +102,7 @@ require __DIR__ . '/includes/header.php';
                         decoding="async"
                       >
                       <div>
-                        <a href="<?= e(baseUrl($prod['artigo_slug'] . '#produto-' . (int)$prod['posicao_ranking'])) ?>" class="compare-table__name">
+                        <a href="<?= e(baseUrl('review/' . (int)$prod['id'] . '-' . slugifyText((string)$prod['nome_produto']))) ?>" class="compare-table__name">
                           <?= e($prod['nome_produto']) ?>
                         </a>
                         <span class="compare-table__sub"><?= e($prod['especificacao_principal']) ?></span>
