@@ -150,7 +150,7 @@ require __DIR__ . '/includes/header.php';
                   <td>
                     <?php if (!empty($prod['link_afiliado_amazon'])): ?>
                       <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">
-                        Ver Preço
+                        Conferir oferta
                       </a>
                     <?php endif; ?>
                   </td>
