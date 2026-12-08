@@ -66,7 +66,7 @@ function renderArticleWithToc(string $html): array
         $inner = $m[3];
         $label = trim(html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         if ($label === '') return $m[0];
-        if (preg_match('/\\bid=["\\']([^"\\']+)["\\']/i', $attrs, $idMatch)) {
+        if (preg_match('/\\bid="([^"]+)"/i', $attrs, $idMatch)) {
             $id = $idMatch[1];
         } else {
             $base = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $label) ?: $label;
