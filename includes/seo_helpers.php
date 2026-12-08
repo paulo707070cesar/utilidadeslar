@@ -185,13 +185,6 @@ function buildArticleJsonLd(array $artigo, array $produtos): string
                             'name' => $artigo['autor_nome'],
                         ],
                     ],
-                    'aggregateRating' => [
-                        '@type' => 'AggregateRating',
-                        'ratingValue' => $ratingValue,
-                        'bestRating' => '10',
-                        'worstRating' => '0',
-                        'ratingCount' => 12,
-                    ],
                 ],
             ];
         }
