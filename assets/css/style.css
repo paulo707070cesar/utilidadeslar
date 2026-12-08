@@ -232,3 +232,14 @@ h1, h2, h3 { line-height: 1.22; letter-spacing: -0.02em; }
 .author-articles { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
 @media (max-width: 560px) { .author-profile { grid-template-columns: 1fr; } }
 @media (min-width: 640px) { .author-articles { grid-template-columns: repeat(2, 1fr); } }
+
+/* Destaques do artigo pilar e transparência comercial */
+.affiliate-disclosure--top { margin: 1rem 0 1.25rem; padding: 1rem 1.15rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); font-size: .92rem; line-height: 1.55; }
+.hero-picks { margin: 1.5rem 0 2rem; }
+.hero-picks__grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.hero-pick { padding: 1.25rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+.hero-pick--primary { border-color: var(--primary); }
+.hero-pick__eyebrow { display: inline-block; margin-bottom: .5rem; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.hero-pick h3 { margin: 0 0 .45rem; font-size: 1.12rem; }
+.hero-pick p { margin: 0 0 1rem; color: var(--secondary-text); }
+@media (min-width: 680px) { .hero-picks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
