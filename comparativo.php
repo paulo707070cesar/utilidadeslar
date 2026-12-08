@@ -18,7 +18,7 @@ $stmt = $pdo->query(
 );
 $produtos = $stmt->fetchAll();
 
-$seoTitle = 'Tabela Comparativa Completa: Air Fryers 2026 — ' . SITE_NAME;
+$seoTitle = 'Tabela comparativa de air fryers 2026 — ' . SITE_NAME;
 $seoDescription = 'Compare os principais dados informados para cada modelo e confira preço e disponibilidade diretamente nas lojas parceiras.';
 $seoCanonical = baseUrl('comparativo');
 $activeNav = 'comparativo';
@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
             <span class="badge-teal">Tabela Técnica · <?= count($produtos) ?> Modelos</span>
             <span class="badge-updated">Atualização: <?= e(formatPtMonthYear((string)($produtos[0]['data_atualizacao'] ?? date('Y-m-d')))) ?></span>
           </div>
-          <h1 class="compare-hero__title">Tabela Comparativa Completa: Melhores Air Fryers de 2026</h1>
+          <h1 class="compare-hero__title">Tabela comparativa: melhores air fryers de 2026</h1>
           <p class="compare-hero__subtitle">
             Compare capacidade, potência, painel e outras especificações informadas no cadastro. Consulte a loja parceira para verificar preço e disponibilidade.
           </p>
