@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
 
         <div class="compare-hero__top">
           <div class="article-header__badges">
-            <span class="badge-teal">Tabela Técnica · <?= count($produtos) ?> Modelos</span>
+            <span class="badge-teal">Comparativo editorial · <?= count($produtos) ?> modelos</span>
             <span class="badge-updated">Atualização: <?= e(formatPtMonthYear((string)($produtos[0]['data_atualizacao'] ?? date('Y-m-d')))) ?></span>
           </div>
           <h1 class="compare-hero__title">Tabela comparativa: melhores air fryers de 2026</h1>
@@ -143,7 +143,7 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="affiliate-disclosure" style="margin-top: 1.5rem;">
-          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia nossos testes sem custo adicional para você. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
+          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia a produção de conteúdo sem custo adicional para você. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
         </div>
       </div>
     </section>
