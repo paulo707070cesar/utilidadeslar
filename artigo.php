@@ -86,14 +86,11 @@ require __DIR__ . '/includes/header.php';
         <p class="article-header__lead"><?= e($artigo['meta_description']) ?></p>
 
         <div class="author-mini">
-          <img
+          <?php if (!empty($artigo['autor_foto'])): ?><img
             src="<?= e(resolveImageUrl((string)$artigo['autor_foto'])) ?>"
             alt="<?= e($artigo['autor_nome']) ?>"
-            width="44"
-            height="44"
-            decoding="async"
-            class="author-mini__avatar"
-          >
+            width="44" height="44" decoding="async" class="author-mini__avatar"
+          ><?php endif; ?>
           <div class="author-mini__info">
             <a class="author-mini__name" href="<?= e(baseUrl('autor/' . $artigo['autor_slug'])) ?>"><?= e($artigo['autor_nome']) ?></a>
             <span class="author-mini__role"><?= e($artigo['autor_cargo']) ?></span>
@@ -291,15 +288,11 @@ require __DIR__ . '/includes/header.php';
 
       <div class="article-footer-box">
         <aside class="author-box" aria-label="Sobre o autor">
-          <img
+          <?php if (!empty($artigo['autor_foto'])): ?><img
             src="<?= e(resolveImageUrl((string)$artigo['autor_foto'])) ?>"
             alt="<?= e($artigo['autor_nome']) ?>"
-            width="68"
-            height="68"
-            loading="lazy"
-            decoding="async"
-            class="author-box__avatar"
-          >
+            width="68" height="68" loading="lazy" decoding="async" class="author-box__avatar"
+          ><?php endif; ?>
           <div>
             <h3 class="author-box__name"><a href="<?= e(baseUrl('autor/' . $artigo['autor_slug'])) ?>"><?= e($artigo['autor_nome']) ?></a></h3>
             <p style="font-size:0.84rem;font-weight:600;color:var(--secondary-text);margin-bottom:0.35rem;"><?= e($artigo['autor_cargo']) ?></p>
