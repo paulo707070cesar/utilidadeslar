@@ -159,31 +159,31 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
 
 INSERT INTO `produtos_review` (`artigo_id`, `posicao_ranking`, `nome_produto`, `selo_destaque`, `imagem_produto_url`, `especificacao_principal`, `capacidade_label`, `potencia_label`, `painel_label`, `ruido_label`, `preco_medio`, `pros_lista`, `contras_lista`, `nota_avaliacao`, `link_afiliado_amazon`, `link_afiliado_mercadolivre`, `link_afiliado_shopee`) VALUES
 (1, 1, 'Philips Walita Série 3000 XL', 'Modelo em destaque', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', 'Tecnologia RapidAir · Garantia 2 anos', '6,2 L', '2000 W', 'Digital Touch', NULL, NULL,
- "\nGarantia oficial de 2 anos no Brasil",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/philips-walita-serie-3000-xl', 'https://shopee.com.br/search?keyword=philips+walita+3000+xl'),
 
 (1, 2, 'Mondial Grand Family Inox', 'Alternativa para comparar', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Cesto quadrado · Antiaderente Duraflon', '5,5 L', '1900 W', 'Analógico', NULL, NULL,
- "\n\n",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/mondial-grand-family-inox', 'https://shopee.com.br/search?keyword=mondial+grand+family+inox'),
 
 (1, 3, 'Oster Compact Digital 4L', 'Opção compacta', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', '8 predefinições · Corpo estreito', '4,0 L', '1500 W', 'Digital Touch', NULL, NULL,
- "\n\n",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/oster-compact-digital-4l', 'https://shopee.com.br/search?keyword=oster+compact+digital+4l'),
 
 (1, 4, 'Electrolux Efficient EAF30', 'Opção para comparar', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', 'Desligamento automático · Boa vedação', '4,0 L', '1400 W', 'Analógico', NULL, NULL,
- "\n",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/electrolux-efficient-eaf30', 'https://shopee.com.br/search?keyword=electrolux+efficient+eaf30'),
 
 (1, 5, 'Midea Dual Cyclone 5L', 'Opção de 5 L', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Bandeja coletora lavável · Trava dupla', '5,0 L', '1700 W', 'Analógico', NULL, NULL,
- "\n\n",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/midea-dual-cyclone-5l', 'https://shopee.com.br/search?keyword=midea+dual+cyclone+5l'),
 
 (1, 6, 'Philco Oven 12L PFR2200P', 'Modelo tipo forno', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', '2 em 1 (Forno + Fryer) · Porta visor', '12,0 L', '1800 W', 'Digital Touch', NULL, NULL,
- "\n\n",
- "\n",
+ "Compare as características informadas no cadastro e confirme a ficha técnica do modelo exato no site do fabricante.",
+ "Confirme versão, voltagem, garantia, dimensões e disponibilidade antes de comprar.",
  NULL, NULL, 'https://lista.mercadolivre.com.br/philco-oven-12l-pfr2200p', 'https://shopee.com.br/search?keyword=philco+oven+12l');
