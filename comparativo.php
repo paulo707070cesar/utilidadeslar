@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
           <span class="compare-count" id="compare-count">Exibindo <?= count($produtos) ?> modelos</span>
         </div>
 
-        <p class="comparison-section__hint">Deslize horizontalmente no celular para comparar todas as colunas técnicas.</p>
+        <p class="comparison-section__hint">Os dados são informações cadastradas para comparação e devem ser confirmados na página oficial do fabricante. Deslize horizontalmente no celular para ver as colunas.</p>
 
         <div class="table-scroll">
           <table class="compare-table compare-table--full" id="compare-table">
@@ -117,7 +117,7 @@ require __DIR__ . '/includes/header.php';
                         <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Conferir oferta</a>
                       <?php endif; ?>
                       <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
-                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Conferir oferta</a>
+                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Buscar no Mercado Livre</a>
                       <?php endif; ?>
                     </div>
                   </td>
@@ -143,7 +143,7 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="affiliate-disclosure" style="margin-top: 1.5rem;">
-          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Ao comprar pelos links acima (marcados com <code>rel="nofollow sponsored noopener"</code>), você apoia a produção de conteúdo sem custo adicional para você. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
+          <strong>Transparência Editorial:</strong> Os valores e a disponibilidade devem ser conferidos diretamente na loja parceira. Alguns links direcionam a buscas em lojas. Podemos receber comissão quando houver um link de afiliado identificado, sem custo adicional para você. <a href="<?= e(baseUrl('melhor-air-fryer-2026')) ?>" style="text-decoration: underline;">Voltar ao review completo →</a>
         </div>
       </div>
     </section>
