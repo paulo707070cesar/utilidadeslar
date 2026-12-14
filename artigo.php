@@ -119,7 +119,8 @@ require __DIR__ . '/includes/header.php';
         }
         // Só exibe o destaque de custo-benefício quando o cadastro identifica esse selo.
       ?>
-      <p class="comparison-section__hint">Os modelos e dados abaixo são informações cadastradas para comparação, não resultados de testes independentes. Confirme modelo exato, versão, voltagem e especificações nos canais oficiais do fabricante.</p>\n      <section class="hero-picks" aria-label="Modelos em destaque">
+      <p class="comparison-section__hint">Os modelos e dados abaixo são informações cadastradas para comparação, não resultados de testes independentes. Confirme modelo exato, versão, voltagem e especificações nos canais oficiais do fabricante.</p>
+      <section class="hero-picks" aria-label="Modelos em destaque">
         <h2 class="comparison-section__title">Modelos em destaque</h2>
         <div class="hero-picks__grid">
           <article class="hero-pick hero-pick--primary">
