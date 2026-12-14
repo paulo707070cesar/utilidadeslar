@@ -117,7 +117,7 @@ require __DIR__ . '/includes/header.php';
                         <a href="<?= e($prod['link_afiliado_amazon']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-cta">Conferir oferta</a>
                       <?php endif; ?>
                       <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
-                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-table-secondary">Buscar no Mercado Livre</a>
+                        <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow noopener" class="btn-table-secondary">Buscar no Mercado Livre</a>
                       <?php endif; ?>
                     </div>
                   </td>
