@@ -78,10 +78,10 @@ CREATE TABLE IF NOT EXISTS `produtos_review` (
   `potencia_label` VARCHAR(40) DEFAULT NULL,
   `painel_label` VARCHAR(60) DEFAULT NULL,
   `ruido_label` VARCHAR(40) DEFAULT NULL,
-  `preco_medio` DECIMAL(10,2) DEFAULT NULL,
+  `preco_medio` DECIMAL(10,2) DEFAULT NULL COMMENT 'Não exibir como preço atual; manter NULL sem integração de atualização',
   `pros_lista` TEXT NOT NULL COMMENT 'Um item por linha',
   `contras_lista` TEXT NOT NULL COMMENT 'Um item por linha',
-  `nota_avaliacao` DECIMAL(3,1) NOT NULL CHECK (`nota_avaliacao` >= 0.0 AND `nota_avaliacao` <= 10.0),
+  `nota_avaliacao` DECIMAL(3,1) DEFAULT NULL COMMENT 'Não publicar nota sem metodologia e evidências documentadas',
   `link_afiliado_amazon` VARCHAR(600) DEFAULT NULL,
   `link_afiliado_mercadolivre` VARCHAR(600) DEFAULT NULL,
   `link_afiliado_shopee` VARCHAR(600) DEFAULT NULL,
@@ -110,14 +110,14 @@ CREATE TABLE IF NOT EXISTS `usuarios_admin` (
 -- ============================================================================
 
 INSERT INTO `autores` (`id`, `nome_completo`, `slug`, `cargo`, `bio_curta`, `foto_url`, `linkedin_url`) VALUES
-(1, 'Marina Vasconcelos', 'marina-vasconcelos', 'Editora-Chefe de Eletroportáteis e Testes de Consumo', 'Engenheira de Alimentos e jornalista técnica com 9 anos de experiência testando eletrodomésticos em laboratório independente com decibelímetro, termopar e ciclos reais de uso.', '/src/assets/images/author_marina_portrait_1796601171854.jpg', 'https://www.linkedin.com/in/marina-vasconcelos-reviews'),
-(2, 'Rafael Alencar', 'rafael-alencar', 'Especialista em Automação Residencial e Limpeza', 'Analista de produtos domésticos focado em robôs aspiradores, ergonomia de cozinha e durabilidade de materiais plásticos e revestimentos antiaderentes.', '/src/assets/images/author_marina_portrait_1796601171854.jpg', 'https://www.linkedin.com/in/rafael-alencar-casa');
+(1, 'Redação Utilidades do Lar', 'redacao-utilidades-do-lar', 'Equipe editorial', 'Equipe responsável pela organização de guias de compra e comparativos de utilidades domésticas. As informações são apresentadas como pesquisa editorial e devem ser conferidas nos canais oficiais dos fabricantes e vendedores.', '', NULL),
+(2, 'Equipe Utilidades do Lar', 'equipe-utilidades-do-lar', 'Conteúdo e pesquisa', 'Equipe de conteúdo responsável por reunir informações públicas e especificações de produtos para apoiar a comparação de opções. Não declaramos testes laboratoriais ou medições próprias sem documentação publicada.', '', NULL);
 
 INSERT INTO `categorias` (`id`, `nome`, `slug`, `descricao_seo`) VALUES
-(1, 'Cozinha', 'cozinha', 'Reviews independentes e comparativos técnicos de air fryers, cafeteiras, panelas elétricas e utensílios de cozinha.'),
-(2, 'Limpeza', 'limpeza', 'Testes práticos de robôs aspiradores, aspiradores verticais e lavadoras de alta pressão para uso residencial.'),
+(1, 'Cozinha', 'cozinha', 'Guias de compra e comparativos editoriais de air fryers, cafeteiras, panelas elétricas e utensílios de cozinha.'),
+(2, 'Limpeza', 'limpeza', 'Guias de compra de robôs aspiradores, aspiradores verticais e lavadoras de alta pressão para uso residencial.'),
 (3, 'Organização', 'organizacao', 'Guias de compra de potes herméticos, organizadores de despensa, armários e soluções modulares para casa.'),
-(4, 'Eletroportáteis', 'eletroportateis', 'Análises de eficiência energética, ruído e durabilidade dos principais eletroportáteis do mercado brasileiro.');
+(4, 'Eletroportáteis', 'eletroportateis', 'Guias editoriais sobre características, especificações e critérios de escolha de eletroportáteis.');
 
 INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_description`, `resumo_snippet`, `conteudo_html`, `imagem_destaque_url`, `imagem_alt_text`, `categoria_id`, `autor_id`, `data_publicacao`, `data_atualizacao`, `destaque_home`, `faq_json`, `status`) VALUES
 (1,
@@ -135,10 +135,10 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
 (2,
  'Melhores Robôs Aspiradores com Mapeamento Laser em 2026',
  'melhores-robos-aspiradores-2026',
- 'Melhores Robôs Aspiradores 2026: Testes com LiDAR — CasaFácil Reviews',
- 'Testamos autonomia real, desvio de obstáculos, altura para passar sob móveis e ruído dos melhores robôs aspiradores com mapeamento inteligente.',
- 'Modelos com navegação <strong>LiDAR a laser</strong> reduzem o tempo de limpeza em até 45% em apartamentos mobiliados, evitando colisões aleatórias e retomando a faxina do ponto exato após recarga.',
- '<p>Testamos 5 robôs aspiradores em pisos laminados, porcelanatos e tapetes de pelo baixo com pelos de animais e farelos finos. A navegação inteligente LiDAR faz toda a diferença na cobertura completa de cômodos sem repetir trajetos.</p>',
+ 'Robôs Aspiradores com LiDAR: como escolher em 2026 — Utilidades do Lar',
+ 'Entenda como funciona o mapeamento LiDAR e quais características comparar ao escolher um robô aspirador para sua casa.',
+ 'O mapeamento <strong>LiDAR</strong> usa sensores a laser para ajudar o robô a mapear ambientes. Recursos, autonomia e retomada após recarga variam conforme o modelo e devem ser confirmados na ficha do fabricante.',
+ '<p>Antes de comprar, compare o tipo de navegação, autonomia declarada, altura do aparelho, capacidade do reservatório, compatibilidade com o aplicativo e disponibilidade de peças. Não apresentamos resultados de testes práticos sem registros verificáveis.</p>',
  '/src/assets/images/guide_robot_vacuum_1796601171385.jpg',
  'Robô aspirador preto limpando piso de madeira em sala iluminada',
  2, 2, '2026-02-10 11:00:00', '2026-11-28 14:15:00', 1,
@@ -147,10 +147,10 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
 (3,
  'Organizadores Herméticos de Despensa: Vidro Borossilicato vs Acrílico',
  'organizadores-hermeticos-despensa',
- 'Potes Herméticos para Despensa: Vidro ou Acrílico? — CasaFácil Reviews',
- 'Comparamos vedação contra umidade, empilhamento modular, resistência a quedas e custo por litro dos principais kits de potes herméticos.',
- 'Potes de <strong>vidro borossilicato com anel de silicone removível</strong> mantêm grãos crocantes por mais tempo e não retêm odores, enquanto kits de <strong>acrílico espesso livre de BPA</strong> são mais leves e seguros para prateleiras altas.',
- '<p>Analisamos 8 linhas de potes organizadores submetendo arroz, aveia e café moído a testes de umidade relativa durante 30 dias para medir a eficiência real das travas herméticas.</p>',
+ 'Potes Herméticos para Despensa: como comparar vidro e acrílico — Utilidades do Lar',
+ 'Veja quais características observar na escolha de potes herméticos de vidro ou acrílico para organizar a despensa.',
+ 'O vidro e o acrílico têm características diferentes de peso, transparência e manuseio. Confira a composição, a vedação, as instruções de limpeza e as informações de segurança fornecidas pelo fabricante.',
+ '<p>Ao comparar potes para despensa, observe o material, o tipo de tampa, a presença de anel de vedação, as dimensões e se o produto pode ser lavado em lava-louças. O desempenho de vedação deve ser confirmado nas informações do fabricante.</p>',
  '/src/assets/images/guide_kitchen_org_1796601171970.jpg',
  'Despensa organizada com potes herméticos transparentes e etiquetas em prateleiras de madeira',
  3, 1, '2026-03-04 08:30:00', '2026-11-20 16:00:00', 1,
@@ -158,32 +158,32 @@ INSERT INTO `artigos` (`id`, `titulo_h1`, `slug`, `meta_title`, `meta_descriptio
  'publicado');
 
 INSERT INTO `produtos_review` (`artigo_id`, `posicao_ranking`, `nome_produto`, `selo_destaque`, `imagem_produto_url`, `especificacao_principal`, `capacidade_label`, `potencia_label`, `painel_label`, `ruido_label`, `preco_medio`, `pros_lista`, `contras_lista`, `nota_avaliacao`, `link_afiliado_amazon`, `link_afiliado_mercadolivre`, `link_afiliado_shopee`) VALUES
-(1, 1, 'Philips Walita Série 3000 XL', '#1 Melhor Geral', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', 'Tecnologia RapidAir · Garantia 2 anos', '6,2 L', '2000 W', 'Digital Touch', NULL, 689.00,
- "Circulação de ar RapidAir muito uniforme sem precisar virar o alimento toda hora\nGarantia oficial de 2 anos no Brasil",
- "Preço acima da média dos concorrentes nacionais\nOcupa mais profundidade na bancada (31 cm)",
- 9.4, 'https://www.amazon.com.br/dp/B0PHILIPS3000XL?tag=casafacil-20', 'https://lista.mercadolivre.com.br/philips-walita-serie-3000-xl', 'https://shopee.com.br/search?keyword=philips+walita+3000+xl'),
+(1, 1, 'Philips Walita Série 3000 XL', 'Modelo em destaque', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', 'Tecnologia RapidAir · Garantia 2 anos', '6,2 L', '2000 W', 'Digital Touch', NULL, NULL,
+ "\nGarantia oficial de 2 anos no Brasil",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/philips-walita-serie-3000-xl', 'https://shopee.com.br/search?keyword=philips+walita+3000+xl'),
 
-(1, 2, 'Mondial Grand Family Inox', '#2 Custo-Benefício', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Cesto quadrado · Antiaderente Duraflon', '5,5 L', '1900 W', 'Analógico', NULL, 349.00,
- "Excelente aproveitamento de espaço com cesto quadrado de 5,5 L\nAquecimento rápido de 1900 W por preço acessível\nFácil reposição de peças e assistência técnica ampla",
- "Timer mecânico tem precisão menor para preparos curtos\nNível de ruído moderado (58 dB)",
- 8.9, 'https://www.amazon.com.br/dp/B0MONDIAL55L?tag=casafacil-20', 'https://lista.mercadolivre.com.br/mondial-grand-family-inox', 'https://shopee.com.br/search?keyword=mondial+grand+family+inox'),
+(1, 2, 'Mondial Grand Family Inox', 'Alternativa para comparar', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Cesto quadrado · Antiaderente Duraflon', '5,5 L', '1900 W', 'Analógico', NULL, NULL,
+ "\n\n",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/mondial-grand-family-inox', 'https://shopee.com.br/search?keyword=mondial+grand+family+inox'),
 
-(1, 3, 'Oster Compact Digital 4L', '#3 Melhor Compacta', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', '8 predefinições · Corpo estreito', '4,0 L', '1500 W', 'Digital Touch', NULL, 379.00,
- "Corpo estreito ideal para apartamentos e bancadas pequenas\nPainel digital responsivo com 8 predefinições úteis\nBom isolamento térmico na carcaça externa",
- "Cesto de 4,0 L comporta até 2 porções por vez\nCabo de energia relativamente curto (85 cm)",
- 8.7, 'https://www.amazon.com.br/dp/B0OSTER4LDIG?tag=casafacil-20', 'https://lista.mercadolivre.com.br/oster-compact-digital-4l', 'https://shopee.com.br/search?keyword=oster+compact+digital+4l'),
+(1, 3, 'Oster Compact Digital 4L', 'Opção compacta', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', '8 predefinições · Corpo estreito', '4,0 L', '1500 W', 'Digital Touch', NULL, NULL,
+ "\n\n",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/oster-compact-digital-4l', 'https://shopee.com.br/search?keyword=oster+compact+digital+4l'),
 
-(1, 4, 'Electrolux Efficient EAF30', 'Econômica', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', 'Desligamento automático · Boa vedação', '4,0 L', '1400 W', 'Analógico', NULL, 329.00,
- "Ótima vedação frontal sem vazamento de ar quente\nConsumo elétrico equilibrado",
- "Potência de 1400 W exige 2 a 3 minutos extras em carnes\nSem pré-aquecimento automático",
- 8.5, 'https://www.amazon.com.br/dp/B0ELECTROLUX30?tag=casafacil-20', 'https://lista.mercadolivre.com.br/electrolux-efficient-eaf30', 'https://shopee.com.br/search?keyword=electrolux+efficient+eaf30'),
+(1, 4, 'Electrolux Efficient EAF30', 'Opção para comparar', 'https://lh3.googleusercontent.com/aida/ALJJyrDQ6EK1Oe5kv3jStxnxmAPb9SCdw6FhLft4BEpHOTKZQ0dV9g9NiqecnMFK4CZnVdelgYkK41r38YFGtCYkNBWPBbJVh6epcJ2QbUwCHHnJM75Yk3ePYhWIK72ja5CecuAlCHNWK0J351iiQoGe3Xe1e_JsucVchZ0JF4Tf1u1CkXj4yppTeLEat0beX0LOWH2j73zCCNLFs3gRkTrCDT51upsBmmamhuF65A0SqCLXvRIW', 'Desligamento automático · Boa vedação', '4,0 L', '1400 W', 'Analógico', NULL, NULL,
+ "\n",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/electrolux-efficient-eaf30', 'https://shopee.com.br/search?keyword=electrolux+efficient+eaf30'),
 
-(1, 5, 'Midea Dual Cyclone 5L', 'Boa Opção 5L', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Bandeja coletora lavável · Trava dupla', '5,0 L', '1700 W', 'Analógico', NULL, 359.00,
- "Fluxo duplo de ar entrega bom douramento em pães de queijo\nTrava dupla de segurança firme ao encaixar o cesto\nFácil limpeza da bandeja coletora",
- "Seletor de temperatura com marcações pouco contrastadas\nPeso ligeiramente maior que modelos de 4L",
- 8.3, 'https://www.amazon.com.br/dp/B0MIDEA5L?tag=casafacil-20', 'https://lista.mercadolivre.com.br/midea-dual-cyclone-5l', 'https://shopee.com.br/search?keyword=midea+dual+cyclone+5l'),
+(1, 5, 'Midea Dual Cyclone 5L', 'Opção de 5 L', 'https://lh3.googleusercontent.com/aida/ALJJyrAMYiZjIoVXs0rhzOtvxIOg7MnBfqk945mNBAl0P6mKdTOd1x1DHLO75zepQaeEn4WVzfX-4VdqstdcbeI3m_CXfbX5uCxNPikp6ebRQhDNZlUElx2jFyl4ANSq38KQkYeX90Kq75SWom8fsYqWjr6YUUDMHm4VNpbtEXHSCBzkzlrxxq92JOwNZgPwX7zDeMR5hgqF5_IkYIvcPmu20T-672_Gx2B42ZxRIg9rk2oV-We1UrwA', 'Bandeja coletora lavável · Trava dupla', '5,0 L', '1700 W', 'Analógico', NULL, NULL,
+ "\n\n",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/midea-dual-cyclone-5l', 'https://shopee.com.br/search?keyword=midea+dual+cyclone+5l'),
 
-(1, 6, 'Philco Oven 12L PFR2200P', 'Tipo Forno 12L', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', '2 em 1 (Forno + Fryer) · Porta visor', '12,0 L', '1800 W', 'Digital Touch', NULL, 599.00,
- "Capacidade gigante de 12 L com duas prateleiras simultâneas\nPorta transparente com iluminação interna para acompanhar o ponto\nFunção desidratar frutas e assar pizzas pequenas",
- "Mais ruidosa do comparativo (60 dB)\nLimpeza interna das paredes exige mais cuidado que cestos removíveis",
- 8.2, 'https://www.amazon.com.br/dp/B0PHILCO12L?tag=casafacil-20', 'https://lista.mercadolivre.com.br/philco-oven-12l-pfr2200p', 'https://shopee.com.br/search?keyword=philco+oven+12l');
+(1, 6, 'Philco Oven 12L PFR2200P', 'Modelo tipo forno', 'https://lh3.googleusercontent.com/aida/ALJJyrDN8Jd1DNue9JrvV-ajfPFXMhFHT9xNikubQcIzZNt3biHA_gMLLac7H8w7VH42pb1KHYR7D2jncFXQ2fsOquPm_60H6oGSujt-qARkyCiFIz6r1gSmvCaNKXbdWx7a9gbfyC57sSdbEcPrgsP6wd3yy9mPStzeviSZqi0V2SkG2ZRAv1rEUNBFxmI27ZyKltGKTfdpGKvAhuUa9R-iV1cBdmO5Q6tRTmn-oF1ay7dY5UYiaU25', '2 em 1 (Forno + Fryer) · Porta visor', '12,0 L', '1800 W', 'Digital Touch', NULL, NULL,
+ "\n\n",
+ "\n",
+ NULL, NULL, 'https://lista.mercadolivre.com.br/philco-oven-12l-pfr2200p', 'https://shopee.com.br/search?keyword=philco+oven+12l');
