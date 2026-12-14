@@ -52,6 +52,26 @@ SET titulo_h1 = 'Potes Herméticos para Despensa: como comparar vidro e acrílic
     data_atualizacao = CURRENT_TIMESTAMP
 WHERE slug = 'organizadores-hermeticos-despensa';
 
+UPDATE artigos
+SET faq_json = JSON_ARRAY(
+    JSON_OBJECT('pergunta', 'Como escolher a capacidade de uma air fryer?', 'resposta', 'Considere o número de pessoas, os tipos de preparo e o espaço disponível. Confira capacidade útil e dimensões na ficha oficial do modelo.'),
+    JSON_OBJECT('pergunta', 'Air fryer digital é melhor que analógica?', 'resposta', 'Os dois tipos têm formas diferentes de operação. Compare recursos, garantia, facilidade de uso e orientações do fabricante.'),
+    JSON_OBJECT('pergunta', 'Como cuidar do revestimento antiaderente?', 'resposta', 'Siga o manual do fabricante para limpeza e utensílios permitidos. Evite abrasivos e procedimentos não recomendados.')
+)
+WHERE slug = 'melhor-air-fryer-2026';
+
+UPDATE artigos
+SET faq_json = JSON_ARRAY(
+    JSON_OBJECT('pergunta', 'Robô aspirador com LiDAR é adequado para qualquer casa?', 'resposta', 'A adequação depende do layout, dos obstáculos, do tipo de piso, da altura dos móveis e dos recursos do modelo. Confira os requisitos do fabricante.')
+)
+WHERE slug = 'melhores-robos-aspiradores-2026';
+
+UPDATE artigos
+SET faq_json = JSON_ARRAY(
+    JSON_OBJECT('pergunta', 'O que observar ao escolher potes herméticos?', 'resposta', 'Compare material, tampa, vedação, dimensões, instruções de limpeza e informações de segurança do fabricante.')
+)
+WHERE slug = 'organizadores-hermeticos-despensa';
+
 ALTER TABLE produtos_review
     MODIFY nota_avaliacao DECIMAL(3,1) NULL;
 
