@@ -60,7 +60,7 @@ function renderArticleWithToc(string $html): array
 {
     $items = [];
     $used = [];
-    $content = preg_replace_callback('/<(h2|h3)([^>]*)>(.*?)<\\/\\1>/is', function ($m) use (&$items, &$used) {
+    $content = preg_replace_callback('/<(h2|h3)([^>]*)>(.*?)<\/\1>/is', function ($m) use (&$items, &$used) {
         $tag = strtolower($m[1]);
         $attrs = $m[2];
         $inner = $m[3];
