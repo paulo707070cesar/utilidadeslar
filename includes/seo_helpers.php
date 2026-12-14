@@ -118,10 +118,9 @@ function buildArticleJsonLd(array $artigo, array $produtos): string
         'datePublished' => formatIsoDate((string)$artigo['data_publicacao']),
         'dateModified' => formatIsoDate((string)$artigo['data_atualizacao']),
         'author' => [
-            '@type' => 'Person',
+            '@type' => 'Organization',
             'name' => $artigo['autor_nome'],
-            'jobTitle' => $artigo['autor_cargo'],
-            'url' => $artigo['autor_linkedin'] ?: baseUrl('autor/' . $artigo['autor_slug']),
+            'url' => baseUrl('autor/' . $artigo['autor_slug']),
         ],
         'publisher' => [
             '@type' => 'Organization',
