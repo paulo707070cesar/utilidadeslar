@@ -9,4 +9,4 @@ Disallow: /config/
 Disallow: /includes/
 
 # Sitemap XML dinâmico
-Sitemap: https://casafacilreviews.com.br/sitemap.xml
+Sitemap: https://utilidadeslar.com.br/sitemap.xml
