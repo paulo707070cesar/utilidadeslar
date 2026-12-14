@@ -32,12 +32,10 @@ $seoJsonLd = json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'ProfilePage',
     'mainEntity' => [
-        '@type' => 'Person',
+        '@type' => 'Organization',
         'name' => $autor['nome_completo'],
-        'jobTitle' => $autor['cargo'],
         'description' => $autor['bio_curta'],
         'url' => $seoCanonical,
-        'image' => resolveImageUrl((string)$autor['foto_url'])
     ]
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 require __DIR__ . '/includes/header.php';
@@ -46,7 +44,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container container--article">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="<?= e(baseUrl()) ?>">Início</a><span>/</span><span aria-current="page"><?= e($autor['nome_completo']) ?></span></nav>
     <section class="author-profile">
-      <img src="<?= e(resolveImageUrl((string)$autor['foto_url'])) ?>" alt="<?= e($autor['nome_completo']) ?>" width="140" height="140" loading="lazy">
+      <?php if (!empty($autor['foto_url'])): ?><img src="<?= e(resolveImageUrl((string)$autor['foto_url'])) ?>" alt="<?= e($autor['nome_completo']) ?>" width="140" height="140" loading="lazy"><?php endif; ?>
       <div><h1><?= e($autor['nome_completo']) ?></h1><p class="author-profile__role"><?= e($autor['cargo']) ?></p><p><?= e($autor['bio_curta']) ?></p>
       <?php if (!empty($autor['linkedin_url'])): ?><p><a href="<?= e($autor['linkedin_url']) ?>" rel="me noopener" target="_blank">Perfil profissional</a></p><?php endif; ?></div>
     </section>
