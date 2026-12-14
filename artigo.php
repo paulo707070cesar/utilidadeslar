@@ -99,7 +99,7 @@ require __DIR__ . '/includes/header.php';
       </header>
 
       <aside class="affiliate-disclosure affiliate-disclosure--top" aria-label="Aviso de afiliado">
-        <strong>Aviso de afiliado:</strong> Esta página contém links de afiliados. Podemos receber comissão por compras qualificadas, sem custo adicional para você. Preços e disponibilidade devem ser confirmados diretamente na loja.
+        <strong>Aviso de afiliado:</strong> Os links comerciais podem direcionar a buscas em lojas. Podemos receber comissão quando houver um link de afiliado identificado, sem custo adicional para você. Confirme produto, versão, preço e disponibilidade diretamente no vendedor.
       </aside>
 
       <aside class="featured-snippet" aria-label="Resposta direta">
@@ -119,7 +119,7 @@ require __DIR__ . '/includes/header.php';
         }
         // Só exibe o destaque de custo-benefício quando o cadastro identifica esse selo.
       ?>
-      <section class="hero-picks" aria-label="Nossas principais escolhas">
+      <p class="comparison-section__hint">Os modelos e dados abaixo são informações cadastradas para comparação, não resultados de testes independentes. Confirme modelo exato, versão, voltagem e especificações nos canais oficiais do fabricante.</p>\n      <section class="hero-picks" aria-label="Modelos em destaque">
         <h2 class="comparison-section__title">Modelos em destaque</h2>
         <div class="hero-picks__grid">
           <article class="hero-pick hero-pick--primary">
@@ -301,7 +301,7 @@ require __DIR__ . '/includes/header.php';
         </aside>
 
         <div class="affiliate-disclosure">
-          <strong>Transparência Editorial:</strong> Esta página pode conter links de afiliados identificados com <code>rel="nofollow sponsored noopener"</code>. Podemos receber comissão por compras qualificadas, sem custo adicional para você. Preços e disponibilidade devem ser conferidos na loja.
+          <strong>Transparência Editorial:</strong> Os links comerciais podem direcionar a buscas em lojas. Podemos receber comissão quando houver um link de afiliado identificado, sem custo adicional para você. Preços e disponibilidade devem ser conferidos diretamente no vendedor.
         </div>
       </div>
     </div>
