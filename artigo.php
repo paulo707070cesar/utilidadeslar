@@ -120,17 +120,17 @@ require __DIR__ . '/includes/header.php';
         // Só exibe o destaque de custo-benefício quando o cadastro identifica esse selo.
       ?>
       <section class="hero-picks" aria-label="Nossas principais escolhas">
-        <h2 class="comparison-section__title">Nossa Escolha</h2>
+        <h2 class="comparison-section__title">Modelos em destaque</h2>
         <div class="hero-picks__grid">
           <article class="hero-pick hero-pick--primary">
-            <span class="hero-pick__eyebrow">Melhor escolha geral</span>
+            <span class="hero-pick__eyebrow">Modelo em destaque</span>
             <h3><?= e($escolhaPrincipal['nome_produto']) ?></h3>
             <p><?= e($escolhaPrincipal['selo_destaque']) ?> · <?= e($escolhaPrincipal['especificacao_principal']) ?></p>
             <a class="btn-cta" href="<?= e(baseUrl('review/' . (int)$escolhaPrincipal['id'] . '-' . slugifyText((string)$escolhaPrincipal['nome_produto']))) ?>">Ver análise</a>
           </article>
           <?php if ($melhorCustoBeneficio): ?>
           <article class="hero-pick">
-            <span class="hero-pick__eyebrow">Melhor custo-benefício</span>
+            <span class="hero-pick__eyebrow">Alternativa para comparar</span>
             <h3><?= e($melhorCustoBeneficio['nome_produto']) ?></h3>
             <p><?= e($melhorCustoBeneficio['selo_destaque']) ?> · <?= e($melhorCustoBeneficio['especificacao_principal']) ?></p>
             <a class="btn-cta" href="<?= e(baseUrl('review/' . (int)$melhorCustoBeneficio['id'] . '-' . slugifyText((string)$melhorCustoBeneficio['nome_produto']))) ?>">Ver análise</a>
