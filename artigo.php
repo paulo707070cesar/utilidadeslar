@@ -251,12 +251,12 @@ require __DIR__ . '/includes/header.php';
                 </a>
               <?php endif; ?>
               <?php if (!empty($prod['link_afiliado_mercadolivre'])): ?>
-                <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--ml">
+                <a href="<?= e($prod['link_afiliado_mercadolivre']) ?>" target="_blank" rel="nofollow noopener" class="btn-cta btn-cta--ml">
                   Conferir oferta
                 </a>
               <?php endif; ?>
               <?php if (!empty($prod['link_afiliado_shopee'])): ?>
-                <a href="<?= e($prod['link_afiliado_shopee']) ?>" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--ml">
+                <a href="<?= e($prod['link_afiliado_shopee']) ?>" target="_blank" rel="nofollow noopener" class="btn-cta btn-cta--ml">
                   Conferir oferta
                 </a>
               <?php endif; ?>
