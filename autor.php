@@ -25,7 +25,7 @@ $stmt = $pdo->prepare("SELECT a.titulo_h1, a.slug, a.meta_description, a.data_at
 $stmt->execute(['autor_id' => $autor['id']]);
 $artigos = $stmt->fetchAll();
 
-$seoTitle = $autor['nome_completo'] . ' — Autor | ' . SITE_NAME;
+$seoTitle = $autor['nome_completo'] . ' — Equipe editorial | ' . SITE_NAME;
 $seoDescription = $autor['bio_curta'];
 $seoCanonical = baseUrl('autor/' . $autor['slug']);
 $seoJsonLd = json_encode([
