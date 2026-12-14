@@ -47,7 +47,7 @@ if ($categoriaAtual) {
     )->fetchAll();
 
     $seoTitle = SITE_NAME . ' — Guias de Utilidades do Lar e Eletroportáteis';
-    $seoDescription = 'Reviews independentes de air fryers, robôs aspiradores, eletroportáteis e organização doméstica com testes práticos de laboratório.';
+    $seoDescription = 'Guias de compra e comparativos editoriais de air fryers, robôs aspiradores, eletroportáteis e organização doméstica. Consulte especificações e confirme os dados na página do fabricante.';
     $seoCanonical = baseUrl();
     $activeNav = '';
 }
@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
     <section class="hero">
       <div class="container">
         <div class="hero__inner">
-          <div class="hero__eyebrow">Testes Independentes · Consumo Doméstico 2026</div>
+          <div class="hero__eyebrow">Guias de compra · Utilidades do lar</div>
           <h1 class="hero__title">
             <?= $categoriaAtual
               ? e('Melhores Guias de ' . $categoriaAtual['nome'] . ' em 2026')
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
           <p class="hero__subtitle">
             <?= $categoriaAtual
               ? e($categoriaAtual['descricao_seo'])
-              : 'Avaliamos air fryers, aspiradores e itens de organização em bancada real, medindo ruído, consumo, capacidade útil e durabilidade antes de recomendar.' ?>
+              : 'Reunimos informações e especificações de produtos para ajudar você a comparar opções para sua casa. Confira os dados e a disponibilidade diretamente com fabricantes e lojas.' ?>
           </p>
 
           <div class="category-bar" role="navigation" aria-label="Guias por categoria">
@@ -97,7 +97,7 @@ require __DIR__ . '/includes/header.php';
         <div class="section__header">
           <h2 class="section__title">Guias de Referência por Categoria</h2>
           <p class="section__desc">
-            Comparativos completos com tabelas técnicas, medições de laboratório e prós e contras verificados.
+            Guias de compra com especificações, critérios de escolha e pontos importantes para comparar antes de comprar.
           </p>
         </div>
 
@@ -138,32 +138,32 @@ require __DIR__ . '/includes/header.php';
     <section class="eeat-band" id="metodologia">
       <div class="container">
         <div class="eeat-header">
-          <h2 class="eeat-header__title">Transparência Editorial e Metodologia de Testes</h2>
+          <h2 class="eeat-header__title">Como produzimos nossos guias</h2>
           <p class="eeat-header__subtitle">
-            Nossa redação atua de forma independente do time comercial. Nenhuma marca aprova ou revisa nossas notas antes da publicação.
+            Nosso conteúdo organiza informações disponíveis sobre produtos. Não afirmamos realizar testes laboratoriais ou medições próprias sem documentação publicada.
           </p>
         </div>
 
         <div class="eeat-grid">
           <div class="eeat-card">
             <div class="eeat-card__icon" aria-hidden="true">01</div>
-            <h3 class="eeat-card__title">Medição Técnica Padronizada</h3>
+            <h3 class="eeat-card__title">Consulta às especificações</h3>
             <p class="eeat-card__text">
-              Cada eletroportátil passa por testes com decibelímetro a 50 cm, termopar de precisão e cálculo de capacidade útil real em alimentos.
+              Consultamos as características informadas pelos fabricantes e recomendamos conferir modelo, versão e voltagem antes da compra.
             </p>
           </div>
           <div class="eeat-card">
             <div class="eeat-card__icon" aria-hidden="true">02</div>
-            <h3 class="eeat-card__title">Ciclos Reais de Durabilidade</h3>
+            <h3 class="eeat-card__title">Critérios de escolha</h3>
             <p class="eeat-card__text">
-              Avaliamos antiaderentes, travas, cabos e vedação após dezenas de ciclos de uso e lavagem, identificando falhas ocultas no longo prazo.
+              Explicamos aspectos como capacidade, dimensões, potência, limpeza e assistência técnica que podem influenciar sua decisão.
             </p>
           </div>
           <div class="eeat-card">
             <div class="eeat-card__icon" aria-hidden="true">03</div>
             <h3 class="eeat-card__title">Separação Editorial e Afiliados</h3>
             <p class="eeat-card__text">
-              Recebemos comissão apenas quando você opta por comprar pelos nossos links de varejistas confiáveis, sem custo adicional no preço final.
+              Alguns links podem ser afiliados. Se você comprar por eles, podemos receber comissão, sem custo adicional. A relação comercial não substitui a conferência das informações do produto.
             </p>
           </div>
         </div>
